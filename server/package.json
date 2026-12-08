@@ -1,0 +1,17 @@
+{
+  "name": "daily-gym-tracker-server",
+  "version": "1.0.0",
+  "description": "Express + SQLite API for Daily Gym Tracker",
+  "private": true,
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "author": "Kevin Munoz",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
