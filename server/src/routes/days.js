@@ -22,6 +22,8 @@ const selectByYear = db
 
 const insertDay = db.prepare('INSERT OR IGNORE INTO marked_days (date) VALUES (?)');
 
+const deleteDay = db.prepare('DELETE FROM marked_days WHERE date = ?');
+
 // GET /api/days?year=2026
 router.get('/', (req, res) => {
   const { year } = req.query;
@@ -43,6 +45,18 @@ router.put('/:date', (req, res) => {
   }
 
   insertDay.run(date);
+  res.status(204).end();
+});
+
+// DELETE /api/days/2026-12-08
+router.delete('/:date', (req, res) => {
+  const { date } = req.params;
+
+  if (!isValidDate(date)) {
+    return res.status(400).json({ error: 'Invalid date. Use YYYY-MM-DD.' });
+  }
+
+  deleteDay.run(date);
   res.status(204).end();
 });
 
