@@ -1,4 +1,5 @@
 import express from 'express';
+import daysRouter from './routes/days.js';
 
 const app = express();
 
@@ -7,6 +8,8 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
+
+app.use('/api/days', daysRouter);
 
 // 404 for unknown routes
 app.use((req, res) => {
