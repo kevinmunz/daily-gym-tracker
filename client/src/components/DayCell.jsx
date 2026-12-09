@@ -1,5 +1,5 @@
 function DayCell({ day, dateKey, label, isMarked, isToday, onToggle }) {
-  const base = 'aspect-square rounded-md text-sm font-medium transition-colors';
+  const base = 'h-10 lg:h-6 rounded-md text-sm font-medium transition-colors';
   const state = isMarked
     ? 'bg-emerald-500 text-white hover:bg-emerald-600'
     : 'bg-white text-slate-700 hover:bg-slate-200';
