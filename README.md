@@ -20,11 +20,11 @@ _Coming soon_
 
 ## API
 
-| Method | Endpoint              | Description                  |
-|--------|-----------------------|------------------------------|
-| GET    | `/api/days?year=YYYY` | List marked days for a year  |
-| PUT    | `/api/days/:date`     | Mark a day                   |
-| DELETE | `/api/days/:date`     | Unmark a day                 |
+| Method | Endpoint              | Description                 |
+| ------ | --------------------- | --------------------------- |
+| GET    | `/api/days?year=YYYY` | List marked days for a year |
+| PUT    | `/api/days/:date`     | Mark a day                  |
+| DELETE | `/api/days/:date`     | Unmark a day                |
 
 ## Design Decisions
 

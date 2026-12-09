@@ -1,4 +1,4 @@
-import MonthCalendar from './MonthCalendar.jsx'
+import MonthCalendar from './MonthCalendar.jsx';
 
 function YearView({ year, markedDates, todayKey, onToggle }) {
   return (
@@ -14,7 +14,7 @@ function YearView({ year, markedDates, todayKey, onToggle }) {
         />
       ))}
     </div>
-  )
+  );
 }
 
-export default YearView
+export default YearView;

@@ -1,16 +1,16 @@
-import DayCell from './DayCell.jsx'
+import DayCell from './DayCell.jsx';
 import {
   MONTH_NAMES,
   WEEKDAY_LABELS,
   getDaysInMonth,
   getFirstWeekday,
   toDateKey,
-} from '../utils/dates.js'
+} from '../utils/dates.js';
 
 function MonthCalendar({ year, monthIndex, markedDates, todayKey, onToggle }) {
-  const monthName = MONTH_NAMES[monthIndex]
-  const daysInMonth = getDaysInMonth(year, monthIndex)
-  const leadingBlanks = getFirstWeekday(year, monthIndex)
+  const monthName = MONTH_NAMES[monthIndex];
+  const daysInMonth = getDaysInMonth(year, monthIndex);
+  const leadingBlanks = getFirstWeekday(year, monthIndex);
 
   return (
     <section className="rounded-xl bg-slate-50 p-4 shadow-sm ring-1 ring-slate-200">
@@ -28,8 +28,8 @@ function MonthCalendar({ year, monthIndex, markedDates, todayKey, onToggle }) {
         ))}
 
         {Array.from({ length: daysInMonth }, (_, i) => {
-          const day = i + 1
-          const dateKey = toDateKey(year, monthIndex, day)
+          const day = i + 1;
+          const dateKey = toDateKey(year, monthIndex, day);
 
           return (
             <DayCell
@@ -41,11 +41,11 @@ function MonthCalendar({ year, monthIndex, markedDates, todayKey, onToggle }) {
               isToday={dateKey === todayKey}
               onToggle={onToggle}
             />
-          )
+          );
         })}
       </div>
     </section>
-  )
+  );
 }
 
-export default MonthCalendar
+export default MonthCalendar;

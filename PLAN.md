@@ -7,6 +7,7 @@ A minimal web app to track which days I went to the gym. It shows every month of
 ## 2. Scope
 
 ### In scope
+
 - Year view: all 12 months of the selected year, each as a calendar grid.
 - Year navigation (previous / next year).
 - Click a day to toggle it marked / unmarked.
@@ -15,6 +16,7 @@ A minimal web app to track which days I went to the gym. It shows every month of
 - Responsive layout (usable on phone and desktop).
 
 ### Out of scope (intentionally)
+
 - Users, authentication, or multiple profiles.
 - Notes, workout descriptions, exercise types, or durations.
 - Stats, streaks, charts, or exports.
@@ -22,14 +24,14 @@ A minimal web app to track which days I went to the gym. It shows every month of
 
 ## 3. Tech Stack
 
-| Layer      | Tool                         | Why                                                        |
-|------------|------------------------------|------------------------------------------------------------|
-| Frontend   | React + Vite                 | Fast dev server, modern standard React setup               |
-| Styling    | Tailwind CSS (Vite plugin)   | Utility classes, no separate CSS files to maintain         |
-| Backend    | Node.js + Express            | Simple, widely known REST server                           |
-| Database   | SQLite via `better-sqlite3`  | Zero-config file database, synchronous and simple API      |
-| Tooling    | ESLint + Prettier            | Consistent, clean code (recruiters notice this)            |
-| Testing    | Vitest (+ Supertest for API) | Light test coverage for date logic and endpoints           |
+| Layer    | Tool                         | Why                                                   |
+| -------- | ---------------------------- | ----------------------------------------------------- |
+| Frontend | React + Vite                 | Fast dev server, modern standard React setup          |
+| Styling  | Tailwind CSS (Vite plugin)   | Utility classes, no separate CSS files to maintain    |
+| Backend  | Node.js + Express            | Simple, widely known REST server                      |
+| Database | SQLite via `better-sqlite3`  | Zero-config file database, synchronous and simple API |
+| Tooling  | ESLint + Prettier            | Consistent, clean code (recruiters notice this)       |
+| Testing  | Vitest (+ Supertest for API) | Light test coverage for date logic and endpoints      |
 
 > Alternative for the database: Node's built-in `node:sqlite` module (no dependency). Pick one and note the reason in the README.
 
@@ -62,12 +64,13 @@ One table is enough.
 
 **Table: `marked_days`**
 
-| Column       | Type | Constraints  | Notes                                   |
-|--------------|------|--------------|-----------------------------------------|
-| `date`       | TEXT | PRIMARY KEY  | Format `YYYY-MM-DD` (ISO 8601)          |
-| `created_at` | TEXT | DEFAULT now  | Optional, useful for debugging          |
+| Column       | Type | Constraints | Notes                          |
+| ------------ | ---- | ----------- | ------------------------------ |
+| `date`       | TEXT | PRIMARY KEY | Format `YYYY-MM-DD` (ISO 8601) |
+| `created_at` | TEXT | DEFAULT now | Optional, useful for debugging |
 
 Design notes:
+
 - A row exists = the day is marked. No row = unmarked. No boolean column needed.
 - `YYYY-MM-DD` text sorts correctly and makes year filtering easy (prefix / range match).
 - PRIMARY KEY prevents duplicates for free.
@@ -76,14 +79,15 @@ Design notes:
 
 Base path: `/api`
 
-| Method | Endpoint              | Purpose                          | Success response                 |
-|--------|-----------------------|----------------------------------|----------------------------------|
-| GET    | `/api/days?year=2026` | List marked dates for a year     | `200` + array of date strings    |
-| PUT    | `/api/days/:date`     | Mark a day (idempotent)          | `204` (or `201`)                 |
-| DELETE | `/api/days/:date`     | Unmark a day (idempotent)        | `204`                            |
-| GET    | `/api/health`         | Simple health check              | `200`                            |
+| Method | Endpoint              | Purpose                      | Success response              |
+| ------ | --------------------- | ---------------------------- | ----------------------------- |
+| GET    | `/api/days?year=2026` | List marked dates for a year | `200` + array of date strings |
+| PUT    | `/api/days/:date`     | Mark a day (idempotent)      | `204` (or `201`)              |
+| DELETE | `/api/days/:date`     | Unmark a day (idempotent)    | `204`                         |
+| GET    | `/api/health`         | Simple health check          | `200`                         |
 
 Rules:
+
 - Validate `:date` (must be a real `YYYY-MM-DD` date) and `year` (4-digit number). Return `400` on invalid input.
 - PUT and DELETE are idempotent: marking an already-marked day or unmarking an unmarked day is not an error.
 - Use JSON for responses and a consistent error shape (e.g. an object with an `error` message).
@@ -92,6 +96,7 @@ Rules:
 ## 7. Frontend Design
 
 ### Component tree
+
 ```
 App                 -> holds selected year + Set of marked dates, fetches data
 ├── YearSelector    -> "< 2026 >" buttons
@@ -101,17 +106,20 @@ App                 -> holds selected year + Set of marked dates, fetches data
 ```
 
 ### State & data flow
+
 - `App` owns the state: `year` and `markedDates` (a `Set` of `YYYY-MM-DD` strings for O(1) lookup).
 - On year change: fetch `GET /api/days?year=...`.
 - On day click: **optimistic update** — toggle in state immediately, call PUT/DELETE, and revert + show an error if the request fails.
 - Show loading and error states (not just the happy path).
 
 ### Date handling (common pitfall)
+
 - Build date strings from local year/month/day values. Avoid `toISOString()` for this — it converts to UTC and can shift the day.
 - Days in a month and the weekday of the 1st can be computed with the built-in `Date` object; keep this logic in `utils/` so it is testable.
 - Decide whether weeks start on Monday or Sunday and keep it consistent.
 
 ### UI / Accessibility
+
 - Days are `<button>` elements (keyboard accessible), with `aria-pressed` reflecting marked state and an `aria-label` with the full date.
 - Clear contrast between marked / unmarked / today.
 - Responsive grid: 1 month per row on mobile, 3–4 per row on desktop.

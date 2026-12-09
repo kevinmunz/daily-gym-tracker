@@ -1,6 +1,6 @@
 function YearSelector({ year, onChange }) {
   const buttonClass =
-    'rounded-md px-3 py-1 text-xl text-slate-600 transition-colors hover:bg-slate-200'
+    'rounded-md px-3 py-1 text-xl text-slate-600 transition-colors hover:bg-slate-200';
 
   return (
     <div className="flex items-center gap-2">
@@ -29,7 +29,7 @@ function YearSelector({ year, onChange }) {
         ›
       </button>
     </div>
-  )
+  );
 }
 
-export default YearSelector
+export default YearSelector;
