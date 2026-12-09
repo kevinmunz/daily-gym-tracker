@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import YearSelector from './components/YearSelector.jsx'
 import YearView from './components/YearView.jsx'
 import { fetchMarkedDays, markDay, unmarkDay } from './api/days.js'
 import { getTodayKey } from './utils/dates.js'
@@ -12,7 +13,7 @@ function withDate(set, dateKey, shouldBeMarked) {
 }
 
 function App() {
-    const [year] = useState(() => new Date().getFullYear())
+    const [year, setYear] = useState(() => new Date().getFullYear())
     const [markedDates, setMarkedDates] = useState(() => new Set())
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -58,10 +59,19 @@ function App() {
         }
     }
 
+    const handleYearChange = (newYear) => {
+        setIsLoading(true)
+        setError(null)
+        setYear(newYear)
+    }
+
     return (
         <main className="min-h-screen bg-slate-100 px-4 py-8">
             <div className="mx-auto max-w-7xl">
-                <h1 className="mb-8 text-3xl font-bold text-slate-800">Daily Gym Tracker</h1>
+                <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                    <h1 className="text-3xl font-bold text-slate-800">Daily Gym Tracker</h1>
+                    <YearSelector year={year} onChange={handleYearChange} />
+                </header>
 
                 {error && (
                     <p role="alert" className="mb-6 rounded-md bg-red-100 p-3 text-red-700">
