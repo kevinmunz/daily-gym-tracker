@@ -1,0 +1,15 @@
+{
+  "name": "daily-gym-tracker",
+  "version": "1.0.0",
+  "description": "Minimal full-stack gym day tracker built with React, Tailwind, Express and SQLite",
+  "private": true,
+ "scripts": {
+  "format": "prettier . --write",
+  "format:check": "prettier . --check"
+},
+  "author": "Kevin Munoz",
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}
